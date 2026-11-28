@@ -3,7 +3,7 @@
   "scripts": {
     "bundle": "bash scripts/bundle.sh",
     "check": "tsc",
-    "website": "npm run dev --workspace website"
+    "website": "npm run dev --prefix website"
   },
   "repository": {
     "type": "git",
@@ -14,9 +14,6 @@
     "url": "https://github.com/myFavShrimp/HyperStim/issues"
   },
   "homepage": "https://github.com/myFavShrimp/HyperStim#readme",
-  "workspaces": [
-    "website"
-  ],
   "private": true,
   "dependencies": {
     "alien-signals": "^2.0.8"
@@ -26,7 +23,6 @@
     "typescript": "^7.0.2"
   },
   "allowScripts": {
-    "esbuild": true,
-    "workerd": true
+    "esbuild": true
   }
 }

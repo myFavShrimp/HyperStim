@@ -383,6 +383,6 @@ The landing page with interactive demos showcasing all HyperStim features also s
 The site runs on Cloudflare Workers. `npm run website` starts it locally with Wrangler, which rebuilds HyperStim before serving.
 
 ```bash
-npm install
+npm install --prefix website
 npm run website
 ```

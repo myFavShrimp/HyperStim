@@ -4,7 +4,8 @@
     "build": "npm run bundle --prefix .. && mkdir -p public && cp ../dist/hyperstim.min.js public/hyperstim.js",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "check": "tsc"
+    "check": "tsc",
+    "postinstall": "npm ci --prefix .."
   },
   "type": "module",
   "private": true,
@@ -14,5 +15,9 @@
   "devDependencies": {
     "typescript": "^7.0.2",
     "wrangler": "^4.169.0"
+  },
+  "allowScripts": {
+    "esbuild": true,
+    "workerd": true
   }
 }
