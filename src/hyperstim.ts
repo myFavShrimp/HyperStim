@@ -100,36 +100,21 @@ export function processElement(
     }
 }
 
-function logInaccesibleNode(node: Node) {
-    console.warn(
-        "HyperStim: skipping inaccessible node",
-        node,
-    );
-}
-
 function initializeDomObserver() {
     const observer = new MutationObserver((records) => {
         for (const record of records) {
             for (const addedNode of record.addedNodes) {
-                try {
-                    if (addedNode.nodeType !== Node.ELEMENT_NODE) continue;
+                if (addedNode.nodeType !== Node.ELEMENT_NODE) continue;
 
-                    processElement(addedNode as Element);
-                } catch {
-                    logInaccesibleNode(addedNode);
-                }
+                processElement(addedNode as Element);
             }
 
             for (const removedNode of record.removedNodes) {
-                try {
-                    if (removedNode.nodeType !== Node.ELEMENT_NODE) continue;
+                if (removedNode.nodeType !== Node.ELEMENT_NODE) continue;
 
-                    if (removedNode.nodeName === "BODY") continue;
+                if (removedNode.nodeName === "BODY") continue;
 
-                    runCleanupOnElement(removedNode as Element);
-                } catch {
-                    logInaccesibleNode(removedNode);
-                }
+                runCleanupOnElement(removedNode as Element);
             }
         }
     });

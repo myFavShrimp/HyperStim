@@ -3,11 +3,11 @@ import { Home } from "./frontend/home.tsx";
 
 const app = new Hono();
 
-app.get("/", (c) => {
-    return c.html(<Home />);
+app.get("/", (context) => {
+    return context.html(<Home />);
 });
 
-app.get("/api/users", (_c) => {
+app.get("/api/users", (_) => {
     const usersHtml = `
       <div class="space-y-2">
         <div class="p-3 bg-cyan-400 text-black font-black border-2 border-white transform -skew-x-3">
@@ -35,19 +35,19 @@ app.get("/api/users", (_c) => {
     );
 });
 
-app.get("/api/counter", (c) => {
-    return c.json({
+app.get("/api/counter", (context) => {
+    return context.json({
         type: "hs-patch-signals",
         randomCounter: Math.floor(Math.random() * 100),
     });
 });
 
-app.post("/api/form", async (c) => {
-    const formData = await c.req.parseBody();
+app.post("/api/form", async (context) => {
+    const formData = await context.req.parseBody();
     const name = String(formData["name"]).toUpperCase();
     const email = String(formData["email"]).toUpperCase();
 
-    return c.json({
+    return context.json({
         type: "hs-patch-html",
         patchTarget: "#form-result",
         patchMode: "replace",
@@ -68,7 +68,7 @@ app.post("/api/form", async (c) => {
     });
 });
 
-app.get("/sse", (_c) => {
+app.get("/sse", (_) => {
     let counter = 0;
     let isConnected = true;
     let interval: ReturnType<typeof setInterval> | null = null;
@@ -136,23 +136,23 @@ export default app;
 
 function chunkedJsonResponse(
     data: Record<string, unknown>,
-    opts: { chunks: number; delayMs: number },
+    options: { chunks: number; delayMs: number },
 ): Response {
     const encoded = new TextEncoder().encode(JSON.stringify(data));
-    const chunkSize = Math.ceil(encoded.length / opts.chunks);
+    const chunkSize = Math.ceil(encoded.length / options.chunks);
 
     const stream = new ReadableStream({
         async start(controller) {
-            for (let i = 0; i < opts.chunks; i++) {
-                const start = i * chunkSize;
+            for (let chunkIndex = 0; chunkIndex < options.chunks; chunkIndex++) {
+                const start = chunkIndex * chunkSize;
                 controller.enqueue(
                     encoded.slice(
                         start,
                         Math.min(start + chunkSize, encoded.length),
                     ),
                 );
-                if (i < opts.chunks - 1) {
-                    await new Promise((r) => setTimeout(r, opts.delayMs));
+                if (chunkIndex < options.chunks - 1) {
+                    await new Promise((resolve) => setTimeout(resolve, options.delayMs));
                 }
             }
             controller.close();
@@ -172,6 +172,7 @@ function createSSEWriter(
     controller: ReadableStreamDefaultController<Uint8Array>,
 ) {
     const encoder = new TextEncoder();
+
     return (event: string, data: Record<string, unknown>) => {
         controller.enqueue(encoder.encode(`event: ${event}\n`));
         controller.enqueue(encoder.encode(`data: ${JSON.stringify(data)}\n\n`));
