@@ -1,0 +1,32 @@
+{
+  "name": "hyperstim",
+  "scripts": {
+    "bundle": "bash scripts/bundle.sh",
+    "check": "tsc",
+    "website": "npm run dev --workspace website"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/myFavShrimp/HyperStim.git"
+  },
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/myFavShrimp/HyperStim/issues"
+  },
+  "homepage": "https://github.com/myFavShrimp/HyperStim#readme",
+  "workspaces": [
+    "website"
+  ],
+  "private": true,
+  "dependencies": {
+    "alien-signals": "^2.0.8"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  },
+  "allowScripts": {
+    "esbuild": true,
+    "workerd": true
+  }
+}

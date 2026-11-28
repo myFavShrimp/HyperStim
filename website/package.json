@@ -1,0 +1,18 @@
+{
+  "name": "hyperstim-website",
+  "scripts": {
+    "build": "npm run bundle --prefix .. && mkdir -p public && cp ../dist/hyperstim.min.js public/hyperstim.js",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "tsc"
+  },
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "hono": "^4.13.23"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "wrangler": "^4.169.0"
+  }
+}

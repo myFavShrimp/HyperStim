@@ -1,0 +1,13 @@
+{
+    "$schema": "../node_modules/wrangler/config-schema.json",
+    "name": "hyperstim",
+    "main": "main.tsx",
+    "compatibility_date": "2026-11-28",
+    "build": {
+        "command": "npm run build --workspace hyperstim-website",
+        "watch_dir": "../src"
+    },
+    "assets": {
+        "directory": "public"
+    }
+}

@@ -1,7 +1,12 @@
 {
     "compilerOptions": {
+        "target": "esnext",
+        "module": "esnext",
+        "moduleResolution": "bundler",
         "lib": ["dom", "dom.iterable", "esnext"],
-        "checkJs": true,
+        "strict": true,
+        "noEmit": true,
+        "allowImportingTsExtensions": true,
         "noErrorTruncation": true,
         "noFallthroughCasesInSwitch": true,
         "noImplicitReturns": true,
@@ -9,15 +14,5 @@
         "noUnusedParameters": true,
         "noUncheckedIndexedAccess": true
     },
-    "fmt": {
-        "indentWidth": 4
-    },
-    "tasks": {
-        "bundle": "bash scripts/bundle.sh",
-        "check": "deno check src/ --all",
-        "website": "cd website && deno task start"
-    },
-    "imports": {
-        "alien-signals": "npm:alien-signals@^2.0.5"
-    }
+    "include": ["src"]
 }

@@ -1,21 +1,10 @@
 import { Hono } from "hono";
-import { serveStatic } from "hono/deno";
 import { Home } from "./frontend/home.tsx";
 
 const app = new Hono();
 
 app.get("/", (c) => {
     return c.html(<Home />);
-});
-
-const hyperstimJs = await Deno.readTextFile(
-    new URL("../dist/hyperstim.min.js", import.meta.url),
-);
-
-app.get("/hyperstim.js", (c) => {
-    return c.text(hyperstimJs, 200, {
-        "Content-Type": "application/javascript",
-    });
 });
 
 app.get("/api/users", (_c) => {
@@ -81,15 +70,16 @@ app.post("/api/form", async (c) => {
 
 app.get("/sse", (_c) => {
     let counter = 0;
+    let isConnected = true;
+    let interval: ReturnType<typeof setInterval> | null = null;
 
     const body = new ReadableStream({
         start(controller) {
-            let isConnected = true;
             const send = createSSEWriter(controller);
 
             send("hs-patch-html", sseLogPayload("", "replace"));
 
-            const interval = setInterval(() => {
+            interval = setInterval(() => {
                 if (!isConnected) {
                     clearInterval(interval);
                     return;
@@ -126,14 +116,10 @@ app.get("/sse", (_c) => {
                     isConnected = false;
                 }
             }, 1000);
-
-            return () => {
-                isConnected = false;
-                clearInterval(interval);
-            };
         },
         cancel() {
-            // Client disconnected
+            isConnected = false;
+            clearInterval(interval);
         },
     });
 
@@ -146,7 +132,7 @@ app.get("/sse", (_c) => {
     });
 });
 
-Deno.serve(app.fetch);
+export default app;
 
 function chunkedJsonResponse(
     data: Record<string, unknown>,

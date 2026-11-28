@@ -21,7 +21,8 @@ HyperStim encourages self-hosting and does not provide a CDN. The latest build c
 Build from source:
 
 ```bash
-deno task bundle
+npm install
+npm run bundle
 ```
 
 Include HyperStim in HTML:
@@ -379,7 +380,9 @@ dispose();
 
 The landing page with interactive demos showcasing all HyperStim features also serves as an example of how to integrate HyperStim with a backend framework. The server is built with [Hono](https://hono.dev) using JSX for server-side rendering, and implements all the API endpoints that the demos interact with.
 
+The site runs on Cloudflare Workers. `npm run website` starts it locally with Wrangler, which rebuilds HyperStim before serving.
+
 ```bash
-deno task bundle
-deno task website
+npm install
+npm run website
 ```
