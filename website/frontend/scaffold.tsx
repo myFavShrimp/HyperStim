@@ -70,6 +70,7 @@ export const Scaffold = ({ children }: { children: unknown }) => (
                     content="width=device-width, initial-scale=1.0"
                 />
                 <title>HyperStim - Reactive Hypermedia Framework</title>
+                <link rel="icon" href="/favicon.ico" sizes="16x16 32x32" />
                 <script src="https://cdn.tailwindcss.com"></script>
                 <script type="module" src="/hyperstim.js"></script>
                 <style dangerouslySetInnerHTML={{ __html: styles }} />
